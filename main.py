@@ -7,13 +7,15 @@ UTF-8 text, 1 to 140 characters, not only white space.
 
 import os
 
-# The horoscope: 17 words, 96 characters.
+# The horoscope: 17 words, 95 characters.
 HOROSCOPE = (
     "Next week your wallet moons once, the night you sleep through it, "
     "then dumps before your alarm."
 )
 
-OUTPUT_PATH = "/output/entry.txt"
+# The grader mounts the output dir at /output; allow an override for local runs.
+OUTPUT_DIR = os.environ.get("OUTPUT_DIR", "/output")
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def main() -> None:
@@ -25,6 +27,9 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(HOROSCOPE)
+    # Verify what landed is exactly the horoscope, byte for byte.
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        assert f.read() == HOROSCOPE, "entry.txt does not match the horoscope"
 
 
 if __name__ == "__main__":
